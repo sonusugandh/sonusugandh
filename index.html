@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonu Sugandh | Handcrafted Premium Dhoop & Incense Sticks | Raipur, Chhattisgarh</title>
+  <meta name="description" content="Sonu Sugandh - Premium 100% Charcoal-Free Bambooless Dhoop Sticks, Temple Agarbatti, and Festive Combos. Pure herbal fragrances handcrafted in Mohar, Raipur, Chhattisgarh." />
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/logo-badge.png" />
+
+  <!-- Google Fonts: Cinzel for Royal Headers, Poppins for Clean Typography, Rozha One for Indian Grace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome 6 Free Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ==========================================================================
+       1. ANNOUNCEMENT BAR
+       ========================================================================== -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <div class="announcement-ticker">
+        <span class="badge-tag">Special Offer</span>
+        <span>🌿 <strong>Shubh Launch Dhamaka:</strong> Flat 20% OFF on Orders above ₹499 | Code: <strong style="color:#fff;">SONU20</strong> | Free Delivery Across India</span>
+      </div>
+      <div class="announcement-links">
+        <a href="tel:+916352142432"><i class="fa-solid fa-phone"></i> +91 6352 142 432</a>
+        <a href="mailto:sonusugandh.com@gmail.com"><i class="fa-solid fa-envelope"></i> sonusugandh.com@gmail.com</a>
+        <a href="#offers-section"><i class="fa-solid fa-gift text-gold"></i> Today's Deals</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       2. SITE HEADER & NAVIGATION
+       ========================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="logo-wrapper">
+        <img src="assets/images/logo-badge.png" alt="Sonu Sugandh Logo" class="logo-img" />
+        <div class="brand-text">
+          <span class="brand-title">सोनू सुगंध</span>
+          <span class="brand-subtitle">Sonu Sugandh • Raipur</span>
+        </div>
+      </a>
+
+      <!-- Main Navigation -->
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="#products-section" class="nav-link" onclick="filterProducts('dhoop-sticks')">Dhoop Sticks</a>
+        <a href="#products-section" class="nav-link" onclick="filterProducts('incense-sticks')">Incense Sticks</a>
+        <a href="#combos-section" class="nav-link" onclick="filterProducts('combos')">
+          Combos
+          <span class="nav-badge-hot">Save 40%</span>
+        </a>
+        <a href="#products-section" class="nav-link" onclick="filterProducts('bestsellers')">Bestsellers</a>
+        <a href="#offers-section" class="nav-link">Special Offers</a>
+        <a href="#about-section" class="nav-link">About Us</a>
+        <a href="#footer-section" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Action Icons (Search, Wishlist, Cart) -->
+      <div class="header-actions">
+        <button class="header-action-btn" id="searchToggleBtn" title="Search incense">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <button class="header-action-btn" onclick="showToast('Your saved items'); filterProducts('bestsellers');" title="Wishlist">
+          <i class="fa-regular fa-heart"></i>
+          <span class="action-count wishlist-count-badge">0</span>
+        </button>
+
+        <button class="header-action-btn" id="openCartBtn" title="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="action-count cart-count-badge">0</span>
+        </button>
+
+        <a href="https://wa.me/916352142432?text=Namaste%20Sonu%20Sugandh" target="_blank" class="btn-header-cta">
+          <i class="fa-brands fa-whatsapp" style="font-size: 1.1rem; color: #25d366;"></i>
+          <span>Order on WhatsApp</span>
+        </a>
+
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" title="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Live Search Bar Overlay -->
+    <div class="search-overlay-bar" id="searchOverlayBar">
+      <div class="container" style="position: relative;">
+        <div class="search-input-box">
+          <i class="fa-solid fa-magnifying-glass" style="color: var(--gold-dark); font-size: 1.1rem;"></i>
+          <input type="text" id="siteSearchInput" placeholder="Search dhoop sticks, agarbatti, chandan, mogra, combos, loban..." autocomplete="off" />
+          <button type="button" onclick="document.getElementById('searchOverlayBar').classList.remove('active')" style="color: #999;">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="search-results-dropdown" id="searchResultsDropdown"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       3. ULTRA-PREMIUM ANIMATED SLIDESHOW
+       ========================================================================== -->
+  <section class="hero-slider-section" id="heroSlider">
+    <div class="slider-container" id="heroSliderContainer">
+      <!-- Slides dynamically rendered by js/app.js -->
+    </div>
+
+    <!-- Arrow Controls -->
+    <button class="slider-arrow slider-prev" id="sliderPrevBtn" aria-label="Previous Slide">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button class="slider-arrow slider-next" id="sliderNextBtn" aria-label="Next Slide">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <!-- Dot Indicators -->
+    <div class="slider-dots" id="sliderDots"></div>
+  </section>
+
+  <!-- ==========================================================================
+       4. TRUST & PURITY STRIP (Just like Gurukul Dhoop)
+       ========================================================================== */
+  -->
+  <section class="trust-strip-section">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon-box">
+            <i class="fa-solid fa-fire-flame-simple"></i>
+          </div>
+          <div class="trust-info">
+            <h4>100% Charcoal Free</h4>
+            <p>0% toxic smoke, pure natural herbs</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon-box">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+          <div class="trust-info">
+            <h4>Temple Grade Purity</h4>
+            <p>Authentic resins & pure desi cow ghee</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon-box">
+            <i class="fa-solid fa-truck-fast"></i>
+          </div>
+          <div class="trust-info">
+            <h4>Free Express Shipping</h4>
+            <p>On all prepaid orders above ₹499</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon-box">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div class="trust-info">
+            <h4>Handcrafted in Raipur</h4>
+            <p>Mohar, Raipur (Chhattisgarh) origin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5. CATEGORIES SECTION (FLAVORS & TYPES)
+       ========================================================================== -->
+  <section class="categories-section" id="categories-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Sacred Fragrances For Every Worship</span>
+        <h2 class="section-title">Explore by Category</h2>
+        <p class="section-desc">Choose from our bambooless dhoop sticks, floral agarbatti, hawans samagri, and value combo boxes.</p>
+      </div>
+
+      <div class="categories-grid" id="categoriesGrid">
+        <!-- Dynamically rendered by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       6. PRODUCTS SECTION (BESTSELLERS & FULL CATALOG)
+       ========================================================================== -->
+  <section class="products-section" id="products-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Loved by Devotees Nationwide</span>
+        <h2 class="section-title">Our Bestsellers & Creations</h2>
+        <p class="section-desc">Freshly rolled using traditional Vedic recipe for a calming, divine ambiance.</p>
+      </div>
+
+      <!-- Filter Pills Bar -->
+      <div class="products-filter-bar">
+        <button class="filter-btn active" data-filter="all">All Fragrances</button>
+        <button class="filter-btn" data-filter="bestsellers"><i class="fa-solid fa-crown text-gold"></i> Bestsellers</button>
+        <button class="filter-btn" data-filter="dhoop-sticks">Dhoop Sticks</button>
+        <button class="filter-btn" data-filter="incense-sticks">Incense Sticks (Agarbatti)</button>
+        <button class="filter-btn" data-filter="combos">Combos & Kits</button>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Rendered dynamically by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       7. SPECIAL OFFERS SECTION (SUNDAY OFFER, BLACK FRIDAY, MONTH END)
+       ========================================================================== -->
+  <section class="offers-section" id="offers-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle" style="color: var(--gold-light);">Limited Time Festive Deals</span>
+        <h2 class="section-title">Special Exclusive Offers</h2>
+        <p class="section-desc">Don't miss our Sunday Puja Dhamaka, Month-End Mega Savers & Festive clearance packs with free gifts!</p>
+      </div>
+
+      <div class="offers-grid" id="offersGrid">
+        <!-- Dynamically rendered cards by js/app.js with live countdown clocks -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       8. COMBOS OFFER SECTION (VALUE PACKS & GIFT SETS)
+       ========================================================================== -->
+  <section class="combos-section" id="combos-section">
+    <div class="container">
+      
+      <!-- Highlight Banner -->
+      <div class="combo-banner-box">
+        <div class="combo-banner-text">
+          <span style="background: var(--gold-primary); color: #250409; font-weight: 700; font-size: 0.75rem; padding: 3px 10px; border-radius: 4px; text-transform: uppercase;">
+            Value Saver Bundles
+          </span>
+          <h3 style="margin-top: 10px;">Divine Combos & Festive Gift Hampers</h3>
+          <p>Get up to 40% discount with our multi-pack aromatic collections. Each combo comes with a complimentary brass incense holder and puja diya.</p>
+        </div>
+        <button class="btn-primary-gold" onclick="applyAndShopOffer('SONU40')">
+          <i class="fa-solid fa-bolt"></i> Claim Flat 40% OFF
+        </button>
+      </div>
+
+      <div class="section-header">
+        <span class="section-subtitle">Curated For Harmony & Savings</span>
+        <h2 class="section-title">Combos & Value Packs</h2>
+        <p class="section-desc">Carefully paired fragrance assortments for home mandir, daily meditation, and thoughtful gifting.</p>
+      </div>
+
+      <div class="products-grid" id="combosGrid">
+        <!-- Dynamically rendered combo products by js/app.js -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       9. BRAND HERITAGE & SACRED CRAFT
+       ========================================================================== -->
+  <section class="heritage-section" id="about-section">
+    <div class="container">
+      <div class="heritage-grid">
+        <div class="heritage-img-box">
+          <img src="assets/images/products/chandan-dhoop.svg" alt="Sonu Sugandh Crafting" />
+          <div class="heritage-seal">
+            <h5>सोनू सुगंध</h5>
+            <span>Raipur, CG • 100% Shuddh</span>
+          </div>
+        </div>
+        <div class="heritage-content">
+          <span class="section-subtitle">Tradition Handcrafted With Devotion</span>
+          <h2>A Sacred Scent From The Heart Of Raipur</h2>
+          <p>
+            At <strong>Sonu Sugandh</strong>, based in Mohar, Raipur (Chhattisgarh), we believe that lighting an incense stick is a sacred ritual. Our mission is to revive the traditional Vedic art of dhoop making without harmful chemicals, bamboo core, or black charcoal smoke.
+          </p>
+          <p>
+            Every single stick is slowly rolled using naturally dried flower petals, holy Himalayan resins (Loban & Guggul), fragrant sandalwood, and pure desi cow ghee. When you light a Sonu Sugandh stick, you fill your home with positive vibrations, tranquility, and divine presence.
+          </p>
+          <ul class="features-list">
+            <li><i class="fa-solid fa-check-circle"></i> 100% Charcoal & Bamboo Free</li>
+            <li><i class="fa-solid fa-check-circle"></i> Long Burning (Up to 55 mins)</li>
+            <li><i class="fa-solid fa-check-circle"></i> Therapeutic & Calming Aroma</li>
+            <li><i class="fa-solid fa-check-circle"></i> Safe for Children & Elders</li>
+            <li><i class="fa-solid fa-check-circle"></i> Real Essential Botanical Oils</li>
+            <li><i class="fa-solid fa-check-circle"></i> Dispatched from Raipur, CG</li>
+          </ul>
+          <a href="#products-section" class="btn-primary-gold" onclick="filterProducts('all')">
+            Explore All Fragrances <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       10. CUSTOMER TESTIMONIALS
+       ========================================================================== -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Real Words From Satisfied Devotees</span>
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-desc">Thousands of homes across India start their daily prayers with Sonu Sugandh.</p>
+      </div>
+
+      <div class="testimonials-grid" id="testimonialsGrid">
+        <!-- Rendered by js/app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       11. LUXURY FOOTER
+       ========================================================================== -->
+  <footer class="site-footer" id="footer-section">
+    <div class="container">
+      <div class="footer-top">
+        
+        <!-- Col 1: About & Brand Badge -->
+        <div class="footer-col-about">
+          <div class="footer-logo-wrap">
+            <img src="assets/images/logo-badge.png" alt="Sonu Sugandh Golden Badge" class="footer-logo-img" />
+            <div>
+              <div class="footer-brand-title">सोनू सुगंध</div>
+              <div class="footer-brand-sub">Sonu Sugandh Incense</div>
+            </div>
+          </div>
+          <p class="footer-about-text">
+            Makers of handcrafted, temple-grade bambooless dhoop sticks and royal floral agarbatti. Dedicated to purity, devotion, and clean air.
+          </p>
+          <ul class="footer-contact-info">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span><strong>Address:</strong> Mohar, Raipur, Chhattisgarh, India</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span><strong>Phone:</strong> <a href="tel:+916352142432" style="color: inherit;">+91 6352 142 432</a></span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span><strong>Email:</strong> <a href="mailto:sonusugandh.com@gmail.com" style="color: inherit;">sonusugandh.com@gmail.com</a></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 2: Quick Links -->
+        <div>
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+            <li><a href="#products-section" onclick="filterProducts('dhoop-sticks')"><i class="fa-solid fa-chevron-right"></i> Dhoop Sticks</a></li>
+            <li><a href="#products-section" onclick="filterProducts('incense-sticks')"><i class="fa-solid fa-chevron-right"></i> Agarbatti (Incense)</a></li>
+            <li><a href="#combos-section" onclick="filterProducts('combos')"><i class="fa-solid fa-chevron-right"></i> Combos & Gift Sets</a></li>
+            <li><a href="#products-section" onclick="filterProducts('bestsellers')"><i class="fa-solid fa-chevron-right"></i> Bestseller Products</a></li>
+            <li><a href="#offers-section"><i class="fa-solid fa-chevron-right"></i> Sunday & Monthly Offers</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Policy Pages (As requested) -->
+        <div>
+          <h4 class="footer-heading">Customer Policies</h4>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a></li>
+            <li><a href="javascript:void(0)" onclick="openPolicyModal('shipping')"><i class="fa-solid fa-truck"></i> Shipping Policy</a></li>
+            <li><a href="javascript:void(0)" onclick="openPolicyModal('refund')"><i class="fa-solid fa-rotate-left"></i> Refund & Cancellation</a></li>
+            <li><a href="javascript:void(0)" onclick="openPolicyModal('terms')"><i class="fa-solid fa-file-contract"></i> Terms of Service</a></li>
+            <li><a href="#about-section"><i class="fa-solid fa-info-circle"></i> About Our Heritage</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Newsletter & Social -->
+        <div>
+          <h4 class="footer-heading">Stay Connected</h4>
+          <p class="newsletter-desc">Subscribe to receive exclusive festive discounts, Sunday offer coupon codes, and spiritual tips.</p>
+          
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Enter your email address..." required />
+            <button type="submit">Join</button>
+          </form>
+
+          <div style="font-size: 0.75rem; color: #bcaaa4; margin-top: 6px;">
+            <i class="fa-solid fa-lock"></i> We respect your privacy. No spam ever.
+          </div>
+
+          <div class="footer-social-links">
+            <a href="https://wa.me/916352142432" target="_blank" class="social-icon-btn" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="tel:+916352142432" class="social-icon-btn" title="Phone Call"><i class="fa-solid fa-phone"></i></a>
+            <a href="mailto:sonusugandh.com@gmail.com" class="social-icon-btn" title="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="#" class="social-icon-btn" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-icon-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div>
+          © 2026 <strong>Sonu Sugandh</strong> (Mohar, Raipur, Chhattisgarh). All Rights Reserved. Handcrafted with Devotion.
+        </div>
+        <div class="payment-badges">
+          <span style="font-size: 0.75rem; margin-right: 4px;">100% Safe Payments:</span>
+          <span class="payment-chip"><i class="fa-solid fa-qrcode"></i> UPI / QR</span>
+          <span class="payment-chip">Google Pay</span>
+          <span class="payment-chip">PhonePe</span>
+          <span class="payment-chip">Paytm</span>
+          <span class="payment-chip">Visa / RuPay</span>
+          <span class="payment-chip">Cash on Delivery</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       12. SHOPPING CART SLIDE-OVER DRAWER
+       ========================================================================== -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-drawer-header">
+      <h3>
+        <i class="fa-solid fa-bag-shopping text-gold"></i>
+        <span>Your Sacred Cart</span>
+      </h3>
+      <button class="btn-close-drawer" id="closeCartBtn" title="Close Cart">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Free Delivery Progress Meter -->
+    <div class="free-shipping-meter">
+      <div class="meter-text" id="shippingMeterText">
+        Add ₹499 more for FREE Delivery!
+      </div>
+      <div class="meter-bar-track">
+        <div class="meter-bar-fill" id="shippingMeterFill"></div>
+      </div>
+    </div>
+
+    <!-- Items List -->
+    <div class="cart-items-list" id="cartItemsList">
+      <!-- Injected by js/app.js -->
+    </div>
+
+    <!-- Drawer Footer & Checkout -->
+    <div class="cart-drawer-footer">
+      <div class="coupon-apply-row">
+        <input type="text" id="cartCouponInput" placeholder="Enter coupon (e.g. SONU20)" />
+        <button type="button" id="applyCouponBtn">Apply</button>
+      </div>
+
+      <div class="cart-summary-line">
+        <span>Subtotal:</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cart-summary-line" id="cartDiscountRow" style="display: none; color: #27ae60;">
+        <span>Coupon Discount:</span>
+        <span id="cartDiscountValue">-₹0</span>
+      </div>
+      <div class="cart-summary-line">
+        <span>Shipping:</span>
+        <span id="cartShippingValue">FREE</span>
+      </div>
+      <div class="cart-summary-line total">
+        <span>Grand Total:</span>
+        <span id="cartGrandTotal">₹0</span>
+      </div>
+
+      <button class="btn-checkout-now" id="checkoutBtn" onclick="openCheckoutModal()">
+        Proceed to Checkout <i class="fa-solid fa-lock"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       13. QUICK VIEW MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="quickViewModal">
+    <div class="modal-card">
+      <button class="modal-close-btn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      <div id="quickViewModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       14. POLICY MODAL (PRIVACY, SHIPPING, REFUND, TERMS)
+       ========================================================================== -->
+  <div class="modal-overlay" id="policyModal">
+    <div class="modal-card" style="max-width: 650px; padding: 30px;">
+      <button class="modal-close-btn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      <h3 id="policyModalTitle" style="font-family: var(--font-serif); color: var(--primary-maroon); font-size: 1.5rem; margin-bottom: 20px; border-bottom: 2px solid var(--border-gold); padding-bottom: 10px;"></h3>
+      <div id="policyModalBody" style="line-height: 1.7; color: #444; font-size: 0.92rem;"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       15. CHECKOUT MODAL
+       ========================================================================== -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-card checkout-card">
+      <button class="modal-close-btn" title="Close"><i class="fa-solid fa-xmark"></i></button>
+      <h3><i class="fa-solid fa-bag-shopping text-gold"></i> Complete Your Sacred Order</h3>
+      
+      <form onsubmit="handleCheckoutSubmit(event)">
+        <div class="checkout-form-grid">
+          <div class="form-group full-width">
+            <label>Full Name *</label>
+            <input type="text" id="checkoutName" placeholder="e.g. Rahul Sharma" required />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number *</label>
+            <input type="tel" id="checkoutPhone" placeholder="+91 98765 43210" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="checkoutEmail" placeholder="yourname@gmail.com" />
+          </div>
+          <div class="form-group full-width">
+            <label>Delivery Address (House No, Colony, Landmark) *</label>
+            <textarea id="checkoutAddress" rows="2" placeholder="e.g. Near Shiv Mandir, Mohar, Raipur" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>City *</label>
+            <input type="text" id="checkoutCity" value="Raipur" required />
+          </div>
+          <div class="form-group">
+            <label>Pincode *</label>
+            <input type="text" id="checkoutPincode" placeholder="492001" required />
+          </div>
+        </div>
+
+        <label style="font-size: 0.82rem; font-weight: 600; color: #443c35;">Select Payment Mode:</label>
+        <div class="payment-radio-group">
+          <label class="payment-opt-label">
+            <input type="radio" name="paymentMethod" value="upi" checked />
+            <span><i class="fa-solid fa-qrcode text-gold"></i> UPI / QR / NetBanking</span>
+          </label>
+          <label class="payment-opt-label">
+            <input type="radio" name="paymentMethod" value="cod" />
+            <span><i class="fa-solid fa-hand-holding-dollar" style="color: #27ae60;"></i> Cash on Delivery</span>
+          </label>
+        </div>
+
+        <div style="background: #fdfaf4; padding: 14px; border-radius: 8px; border: 1px dashed var(--border-gold); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-weight: 600; color: #555;">Final Payable Amount:</span>
+          <span id="checkoutSummaryTotal" style="font-size: 1.35rem; font-weight: 700; color: var(--primary-maroon);">₹0</span>
+        </div>
+
+        <button type="submit" class="btn-checkout-now">
+          Place Order Now <i class="fa-solid fa-check"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       16. FLOATING ACTIONS (WHATSAPP & DIRECT CALL)
+       ========================================================================== -->
+  <div class="floating-actions">
+    <a href="https://wa.me/916352142432" target="_blank" class="float-btn float-whatsapp" id="floatWhatsapp" title="Chat on WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <a href="tel:+916352142432" class="float-btn float-call" id="floatCall" title="Call Sonu Sugandh">
+      <i class="fa-solid fa-phone"></i>
+    </a>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
